@@ -727,6 +727,23 @@ p{text-wrap:pretty}
 .form-bar{align-items:stretch}
 @media(max-width:760px){.seg button{padding:8px 6px;font-size:.95rem}}
 @media(max-width:760px){.chips2 .btn{flex:1 1 auto}}
+@media(max-width:760px){
+  /* telemóvel: etiqueta por cima do título nas tarefas */
+  .task .tx b .pill{display:flex;width:max-content;max-width:100%;margin:0 0 6px}
+  .task .tx b{display:block;line-height:1.35}
+  /* pesquisa geral só no Hoje (Alunos e Dinheiro têm a sua) */
+  body:not([data-tab="hoje"]) .gsearch{display:none}
+  /* filtros dos alunos numa linha que desliza */
+  .chips{flex-wrap:nowrap;overflow-x:auto;margin:0 0 14px;padding:2px 0 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .chips::-webkit-scrollbar{display:none}
+  .chips .btn{flex:0 0 auto;min-height:40px;padding:8px 16px}
+  /* cartão do aluno mais compacto: estado ao lado do nome */
+  .arow{grid-template-columns:1fr auto;grid-template-areas:"n s" "p p" "h h";gap:2px 10px;padding:12px 14px;min-height:0}
+  .arow .a-c{display:none}
+  .arow .a-s{margin-top:0;align-self:start}
+  .arow .a-p,.arow .a-h{font-size:.92rem;color:var(--tinta-2)}
+  .arow .a-n b{font-size:1rem}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -1833,6 +1850,7 @@ function tabPagamentos(){
 
 /* ================= render ================= */
 function renderNav(){
+  document.body.dataset.tab=ui.tab;
   const atr=S.alunos.filter(a=>payState(MK_NOW,a).st==='atrasado').length;
   const cnt={hoje:tasksList().length,dinheiro:atr};
   const bd=k=>cnt[k]?'<span class="bd" data-ak="bd|'+k+'" data-as="'+cnt[k]+'" aria-label="'+cnt[k]+(k==='dinheiro'?' atrasados':' pendências')+'">'+cnt[k]+'</span>':'';
